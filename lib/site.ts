@@ -2,6 +2,8 @@ export const site = {
   name: "CIRCLE",
   domain: "circlecommunity.in",
   url: "https://circlecommunity.in",
+  email: "info@circlecommunity.in",
+  supportEmail: "support@circlecommunity.in",
   tagline: "Find collabs. Keep your rates.",
   description:
     "Join CIRCLE free. Connect with verified creators, launch collabs with a 10% platform fee, and monetize viral shorts through clipping campaigns.",

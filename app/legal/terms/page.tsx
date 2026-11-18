@@ -87,7 +87,7 @@ export default function TermsPage() {
       </LegalSection>
       <LegalSection title="Law and contact">
         <p>
-          These terms are governed by the laws of India. The courts at [COURT, e.g. Ernakulam] have jurisdiction, subject to counsel. Write to {site.operator} via <Link className="text-text underline" href="/contact">contact</Link> or the <Link className="text-text underline" href="/legal/grievance">grievance officer</Link>.
+          These terms are governed by the laws of India. The courts at Ernakulam, Kerala hold sole legal jurisdiction. Write to {site.operator} via <Link className="text-text underline" href="/contact">contact</Link> or the <Link className="text-text underline" href="/legal/grievance">grievance officer</Link>.
         </p>
       </LegalSection>
     </>

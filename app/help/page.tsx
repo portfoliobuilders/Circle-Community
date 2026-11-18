@@ -1,45 +1,84 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
+import { MessageSquareText } from "lucide-react";
 
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { FaqList } from "@/components/help/faq-list";
 import { Container } from "@/components/site/container";
-import { PillLink } from "@/components/site/pill-link";
+import { StatementLine } from "@/components/visual/statement-line";
+import { MagneticButton } from "@/components/ui-motion/magnetic-button";
 import { getPublishedFaqs } from "@/lib/content/load-faqs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
   "Help & FAQ",
-  "Answers about joining CIRCLE, brand collabs, 10% platform fees, video clipping, verification, and account settings.",
+  "Clear answers about joining CIRCLE, brand collabs, 10% platform fees, video clipping, verification, and accounts.",
   "/help",
 );
 
 export default function HelpPage() {
   return (
     <Container className="py-16 sm:py-24">
-      <p className="text-small tracking-[0.18em] text-silver uppercase">Help & FAQ</p>
-      <h1 className="font-display mt-4 max-w-3xl text-display-sm font-medium tracking-tight uppercase sm:text-display">
-        Frequently asked questions
-      </h1>
-      <Suspense fallback={<p className="mt-10 text-silver">Loading questions...</p>}>
-        <HelpFaqContent />
-      </Suspense>
-      <section className="mt-16 rounded-2xl border border-border p-6 sm:p-10">
-        <h2 className="font-display text-title-sm font-medium">Still need help?</h2>
-        <p className="mt-3 max-w-xl text-silver">
-          Write to our support team. If you are reporting a profile or collab brief, please select the appropriate topic in the form.
-        </p>
-        <div className="mt-6">
-          <PillLink href="/contact">Contact support</PillLink>
+      {/* Editorial Header */}
+      <div className="max-w-4xl">
+        <StatementLine
+          indexLabel="HELP & FAQ //"
+          statement="Clear answers about membership, collabs, clipping, and fees."
+          highlightWord="Clear"
+          subline="Browse frequently asked questions or connect with our support desk."
+        />
+      </div>
+
+      {/* FAQ Search and Filterable Accordion */}
+      <div className="mt-12">
+        <Suspense fallback={<p className="mt-10 font-mono text-sm text-silver">Loading knowledge base...</p>}>
+          <HelpFaqContent />
+        </Suspense>
+      </div>
+
+      {/* Escalation Support Card */}
+      <section className="mt-16 rounded-2xl border border-border bg-surface p-6 sm:p-10">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-lime uppercase">
+              <MessageSquareText className="size-4" />
+              <span>Need further assistance?</span>
+            </div>
+            <h2 className="font-display mt-2 text-2xl font-bold uppercase text-white">
+              Still have questions?
+            </h2>
+            <p className="mt-2 text-sm text-silver leading-relaxed">
+              Our operations and moderation desk replies to all creator and brand queries within 1 business day.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <MagneticButton href="/contact">
+              Contact support
+            </MagneticButton>
+            <Link
+              href="/guidelines"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-border bg-surface px-5 text-sm font-medium text-silver hover:border-silver/40 hover:text-white transition-colors"
+            >
+              Community guidelines
+            </Link>
+          </div>
         </div>
       </section>
-      <section className="mt-16">
-        <h2 className="font-display text-title-sm font-medium">Newsletter</h2>
-        <p className="mt-3 max-w-xl text-silver">
-          Occasional notes from CIRCLE. Confirm the email before anything is sent.
-        </p>
-        <div className="mt-6">
-          <NewsletterForm source="help" tone="secondary" />
+
+      {/* Community Newsletter Strip */}
+      <section className="mt-16 rounded-2xl border border-border bg-surface p-6 sm:p-10">
+        <div className="max-w-xl">
+          <p className="text-xs font-mono tracking-wider text-silver uppercase">Platform Updates</p>
+          <h2 className="font-display mt-2 text-xl font-bold uppercase text-white sm:text-2xl">
+            Stay informed on platform changes
+          </h2>
+          <p className="mt-2 text-sm text-silver leading-relaxed">
+            Direct dispatches on new collab features, clipping bounites, and creator bootcamps. No marketing noise.
+          </p>
+        </div>
+        <div className="mt-6 max-w-md">
+          <NewsletterForm source="help_page" tone="lime" />
         </div>
       </section>
     </Container>
@@ -61,9 +100,7 @@ async function HelpFaqContent() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mt-10">
-        <FaqList faqs={faqs} />
-      </div>
+      <FaqList faqs={faqs} />
     </>
   );
 }

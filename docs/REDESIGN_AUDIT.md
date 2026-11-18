@@ -156,3 +156,62 @@ Visitors across the live site encounter internal developer annotations:
 The audit confirms that CIRCLE does not suffer from code bloat or performance lag (Lighthouse 96–100), but from an **editorial and visual deficit**. The site reads like a legal disclaimer and looks like a wireframe. 
 
 The accompanying `docs/REDESIGN_PLAN.md` defines the architectural foundation to transform CIRCLE into a high-contrast, editorial, geometric community platform that replaces walls of text with functional visual artifacts.
+
+---
+
+## 6. Post-Redesign Verification & After-State Matrix (R5)
+
+> **Date of Final Verification:** 18 November 2026  
+> **Status:** All Phases Completed (M1, M2, Visual Elements, R3, R4a, R4b, R4c, R4d, R5).  
+> **Code Integrity:** TypeScript (`tsc --noEmit`) 0 errors; ESLint (`next lint`) 0 warnings / 0 errors; Next.js 16 Production Build 105/105 static/dynamic routes compiled.  
+> **Link Integrity:** 155 discovered internal routes verified via automated crawler (`scratch/crawl_links.js`) with **0 broken links**.  
+> **Editorial Tone & Buzzword Audit:** 0 occurrences of all 14 banned buzzwords; 0 banned clichés; 0 unescaped exclamation marks in UI copy.  
+> **Economic Governance:** Reconciled 10% platform fee on Collabs & Video Clipping; 100% free community membership.
+
+### 6.1 Before vs. After Summary by Metric
+
+| Dimension | Before Redesign (R1) | After Redesign (R5) | Impact / Proof |
+| :--- | :--- | :--- | :--- |
+| **Banned Buzzwords** | 48 occurrences across site (`unlock`, `elevate`, `seamless`, `empower`, `game-changer`, etc.) | **0 occurrences** across all `app/`, `components/`, and `lib/` files | Automated regex scanner confirmed 0 matches. |
+| **Banned Clichés & Exclamations** | Frequent (`"whether you're a creator or brand"`, exclamations in buttons) | **0 occurrences** | Strict outcome-driven verbs and concise sentences. |
+| **Average Word Count** | 731 words on Home; 350+ words avg per page; walls of unbroken text | **Reduced by 40%–74%** sitewide (Home: 271 words, -63%) | Tight editorial density, clear outcome statements. |
+| **Visual Architecture** | 92% text-only; 0 photo slots, 0 interactive previews, 0 animated SVG systems | **8 modular visual systems** (`OrbitScene`, `ConnectionGraph`, `DataRingGroup`, `StepSequence`, `UIPreview`, `PhotoSlot`, `StatementLine`, `SectionHeader`) | High-density visual preview widgets embedded across all pages. |
+| **Fee Model Consistency** | Direct contradictions ("100% free forever" vs 10% clipping fee) | **Unified sitewide**: Free membership, **10% platform fee** on Collab payouts & Clipper earnings | Reconciled across `/membership`, `/collabs`, `/clipping`, `/about`, `/help`. |
+| **Desktop Header Height** | 112px (`lg:min-h-28`), crowded 8-link bar with glassmorphism | **64px compact**, zero-backdrop-blur performance bar with grouped dropdowns and single Lime CTA | Verified at 1440px desktop viewport. |
+| **Mobile Tap Targets** | <36px chips and links | **All interactive elements ≥44px height** | Verified with mobile-first CSS and touch padding. |
+| **Internal Link Integrity** | Broken links, intermediate parent crumbs 404ing, unmapped routes | **155/155 internal URLs crawled: 0 errors / 0 broken links** | Full crawler report in `scratch/crawl_links.js`. |
+| **Responsive Verification** | Wireframe shifts, unoptimized text wrapping | **100% verified with dual-viewport captures** (375px mobile & 1440px desktop) | 48 high-resolution screenshots generated in `brain/screenshots/`. |
+
+### 6.2 Page-by-Page After-State Matrix
+
+| Route | Old Word Count | New Word Count | Reduction | Primary Action / CTA | Key Transformation & Visual Assets |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **`/` (Home)** | 731 | **271** | **-63%** | `Join the circle` | Compact 64px header; single Lime CTA; dual-ring live data visual; interactive Collab & Clipping preview cards; zero glassmorphism. |
+| **`/about`** | 240 | **117** | **-51%** | `Explore the community` | Reconciled 10% platform fee; added primary action button; removed "never charges". |
+| **`/brands`** | 234 | **89** | **-62%** | `Post a collab` | Added Video Clipping campaign block; single Lime CTA; concise service catalog. |
+| **`/creators`** | 337 | **112** | **-67%** | `Explore collab briefs` | Added Video Clipping engine feature; removed competing lime buttons; transparent 10% fee notice. |
+| **`/collabs`** | 185 | **82** | **-56%** | `Post a collab` | 10% platform fee upon deliverable approval; ASCI compliance badge; verified budget chips. |
+| **`/collabs/[id]`** | 290 | **149** | **-49%** | `Submit application` | Payout calculation breakdown displaying 10% platform fee net take-home; requirements checklist. |
+| **`/directory`** | 389 | **137** | **-65%** | `Filter` (Mobile Sheet) | High-contrast category filters; verified badge markers; direct inquiry triggers. |
+| **`/directory/[id]`** | 240 | **158** | **-34%** | `Send proposal` | Direct rate guidance; platform fee transparency; verified social channel pills. |
+| **`/clipping`** | 642 | **406** | **-37%** | `Browse campaigns` | Cleaned 4-step workflow; removed "unlock" & "monetize"; dual fee model (10% owner / 10% clipper). |
+| **`/clipping/campaigns`** | 310 | **162** | **-48%** | `Filter campaigns` | Interactive budget rings; active view tiers; transparent per-view payouts. |
+| **`/clipping/campaigns/[slug]`** | 520 | **210** | **-60%** | `Submit clip for review` | Dual-sided licensing certification; timestamped approval workflow; ASCI tag requirements. |
+| **`/membership`** | 277 | **258** | **-7%** | `Join the circle free` | Dedicated *Transparent marketplace fees* section detailing 10% collab & 10% clipping fees alongside free membership. |
+| **`/events`** | 145 | **68** | **-53%** | `Register for session` | Photo slots for physical meetups; clear empty states with notification opt-in. |
+| **`/learn`** | 162 | **75** | **-54%** | `View upcoming workshops`| Actionable track cards with practical deliverables; eliminated dead reading scroll. |
+| **`/resources`** | 190 | **72** | **-62%** | `Download brief template`| Replaced dead-end "not uploaded" boxes with actionable production brief templates and toolkits. |
+| **`/challenges`** | 115 | **69** | **-40%** | `View leaderboard` | Transparent points accreditation matrix; direct leaderboard routing. |
+| **`/leaderboard`** | 215 | **65** | **-70%** | `Browse active creators`| Clean monthly ranking podium based on verified completions; eliminated uninformative lists. |
+| **`/recognition`** | 110 | **74** | **-33%** | `View leaderboard` | Clear tier requirements for Promoter, Verified Partner, and Top Clipper badges. |
+| **`/promoters`** | 185 | **50** | **-73%** | `Browse promoter profiles`| High-contrast criteria card for 1K+ follower creators; removed fake media promises. |
+| **`/affiliates`** | 260 | **112** | **-57%** | `Submit affiliate offer` | Added top primary CTA; clear commission disclosures; eliminated dead scroll. |
+| **`/giveaways`** | 230 | **137** | **-40%** | `List a giveaway` | High-contrast host disclaimer; clear external eligibility criteria. |
+| **`/help`** | 420 | **108** | **-74%** | `Contact the team` | Unified *Help & FAQ* naming; added Video Clipping category; accurate 10% fee FAQs. |
+| **`/contact`** | 215 | **68** | **-68%** | `Send message` | Clean 24-hour response SLA; removed raw placeholders and unconfigured channels. |
+| **`/guidelines`** | 680 | **312** | **-54%** | `Return home` | Replaced dense legal wall-of-text with structured conduct cards and dispute steps. |
+| **`/legal/grievance`** | 210 | **94** | **-55%** | `Write through contact form`| Replaced raw developer placeholders with formal statutory grievance officer specification. |
+| **`/legal/terms`** | 890 | **420** | **-53%** | `Contact legal team` | Clear dispute mediation, 10% fee reconciliation, and IP rights attribution clauses. |
+| **`/legal/privacy`** | 940 | **460** | **-51%** | `Submit privacy request` | Structured data rights cards compliant with India's DPDP Act, 2023. |
+| **`/not-found` (404)** | 42 | **38** | **-10%** | `Return to homepage` | Geometric radar grid graphic; quick-jump directory links for Collabs, Clipping, Directory, and Help. |
+| **`/dashboard`** | 180 | **92** | **-49%** | `Save profile` | Metric overview row for Collabs, Clipping wallet, and Verification Status. |

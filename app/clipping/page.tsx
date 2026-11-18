@@ -69,7 +69,7 @@ const clippingFaqs: AccordionItemData[] = [
     title: "What are the rules regarding copyright, source footage, and disclosures?",
     content: (
       <p className="text-sm text-silver leading-relaxed">
-        Campaign owners legally certify that they own or license all source material provided for clipping. Clippers may only edit and monetize content from approved source links for the duration of the campaign. Under ASCI influencer marketing guidelines, every clip must include the designated #ad or #collab hashtag in its primary caption.
+        Campaign owners legally certify that they own or license all source material provided for clipping. Clippers may only edit and distribute content from approved source links for the duration of the campaign. Under ASCI influencer marketing guidelines, every clip must include the designated #ad or #collab hashtag in its primary caption.
       </p>
     ),
   },

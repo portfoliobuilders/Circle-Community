@@ -21,8 +21,8 @@ const toolkits = [
     title: "Standardized Collab Outlines",
     summary: "Production-ready brief templates for Fixed Deliverables, Open Bids, and Barter agreements with milestone definitions.",
     items: ["Fixed Deliverable Brief (.md / .pdf)", "Barter Agreement Checklist", "Deliverable Sign-off Sheet"],
-    actionUrl: "/guides/how-to-pitch-collabs",
-    actionLabel: "Read pitch guide",
+    actionUrl: "/guides/find-a-creator",
+    actionLabel: "Read collab guide",
   },
   {
     icon: Calculator,
@@ -30,7 +30,7 @@ const toolkits = [
     title: "Creator Rate Reference Tiers",
     summary: "Marketplace reference pricing benchmarks across Indian creator categories, usage rights terms, and revision limits.",
     items: ["Nano (1K–10K) Pricing Benchmarks", "Micro (10K–100K) Fee Structures", "Commercial Usage Rights Multipliers"],
-    actionUrl: "/guides/rate-benchmarks-2026",
+    actionUrl: "/guides/read-a-price",
     actionLabel: "View rate guide",
   },
   {

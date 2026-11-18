@@ -83,7 +83,7 @@ export default function ClippingRulesPage() {
                 </p>
                 <p className="flex items-start gap-2">
                   <CheckCircle2 className="size-4 text-lime shrink-0 mt-0.5" />
-                  <span><strong>Automated Velocity Audits:</strong> Clips exhibiting artificial 10x traffic spikes without commensurate watch duration or comment ratios are automatically held for audit.</span>
+                  <span><strong>Automated Velocity Audits:</strong> Clips exhibiting artificial unnatural traffic spikes without commensurate watch duration or comment ratios are automatically held for audit.</span>
                 </p>
                 <p className="flex items-start gap-2">
                   <CheckCircle2 className="size-4 text-lime shrink-0 mt-0.5" />

@@ -56,6 +56,12 @@ const labels: Record<string, string> = {
   faqs: "FAQs",
 };
 
+const nonRoutablePaths: Record<string, string> = {
+  "/legal": "/legal/terms",
+  "/brands/services": "/brands",
+  "/creators/services": "/creators",
+};
+
 function crumbLabel(segment: string) {
   const titled = posts.find((post) => post.slug === segment)?.title ?? guides.find((guide) => guide.slug === segment)?.title;
   return titled ?? labels[segment] ?? segment.replace(/-/g, " ");
@@ -75,7 +81,8 @@ function BreadcrumbsContent() {
 
   const segments = pathname.split("/").filter(Boolean);
   const crumbs = segments.map((segment, index) => {
-    const href = `/${segments.slice(0, index + 1).join("/")}`;
+    const rawHref = `/${segments.slice(0, index + 1).join("/")}`;
+    const href = nonRoutablePaths[rawHref] ?? rawHref;
     return { href, label: crumbLabel(segment) };
   });
 

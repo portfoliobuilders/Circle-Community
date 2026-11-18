@@ -12,6 +12,7 @@ const paths = [
   "/brands",
   "/creators",
   "/learn",
+  "/join",
   "/membership",
   "/directory",
   "/collabs",

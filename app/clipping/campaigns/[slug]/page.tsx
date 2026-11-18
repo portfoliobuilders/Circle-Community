@@ -129,7 +129,7 @@ export default async function CampaignDetailPage({ params }: PageProps) {
       title: "IP Rights & Authorization Certification",
       content: (
         <p className="text-xs text-silver leading-relaxed">
-          The campaign owner has legally affirmed ownership or distribution rights for all source materials provided in accordance with CIRCLE terms. Clippers are granted a non-exclusive license to edit and publish vertical video exclusively for this campaign.
+          The campaign owner has legally affirmed ownership or distribution rights for all source materials provided in accordance with CIRCLE terms. Clippers are granted a non-exclusive license to edit and publish vertical video solely for this campaign.
         </p>
       ),
     },

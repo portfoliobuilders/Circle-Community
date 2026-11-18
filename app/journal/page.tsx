@@ -105,7 +105,7 @@ export default function JournalPage() {
       {leadStory && (
         <section className="mt-16">
           <Link
-            href={`/${leadStory.kind}/${leadStory.slug}`}
+            href={`${postKinds[leadStory.kind]?.href || `/${leadStory.kind}`}/${leadStory.slug}`}
             className="group block rounded-2xl border border-border bg-card p-6 sm:p-10 transition-colors hover:border-silver focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -147,7 +147,7 @@ export default function JournalPage() {
           {secondaryStories.map((post: Post) => (
             <Link
               key={post.slug}
-              href={`/${post.kind}/${post.slug}`}
+              href={`${postKinds[post.kind]?.href || `/${post.kind}`}/${post.slug}`}
               className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-colors hover:border-silver focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime"
             >
               <div>
